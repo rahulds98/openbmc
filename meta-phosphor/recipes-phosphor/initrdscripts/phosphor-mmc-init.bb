@@ -5,6 +5,7 @@ LIC_FILES_CHKSUM = "file://${COREBASE}/meta/files/common-licenses/Apache-2.0;md5
 PR = "r1"
 
 SRC_URI += "file://mmc-init.sh"
+SRC_URI += "file://persistfilelist"
 
 S = "${WORKDIR}/sources"
 UNPACKDIR = "${S}"
@@ -15,6 +16,7 @@ do_install() {
     install -m 0755 ${UNPACKDIR}/mmc-init.sh ${D}/init
     install -d ${D}/dev
     mknod -m 622 ${D}/dev/console c 5 1
+    install -m 0644 ${UNPACKDIR}/persistfilelist ${D}/persistfilelist
 }
 
 RDEPENDS:${PN} += " \
@@ -28,4 +30,4 @@ RDEPENDS:${PN} += " \
     udev \
 "
 
-FILES:${PN} += " /init /dev "
+FILES:${PN} += " /init /dev /persistfilelist"
